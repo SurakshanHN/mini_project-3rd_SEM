@@ -1,0 +1,169 @@
+{
+  "variant": "full",
+  "selected_model": "Ridge(alpha=100.0)",
+  "feature_columns": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_6",
+    "lag_12",
+    "lag_36",
+    "lag_144",
+    "roll_mean_1h",
+    "roll_std_1h",
+    "roll_mean_6h",
+    "roll_std_6h",
+    "hour",
+    "minute_of_day",
+    "sin_time",
+    "cos_time",
+    "day_of_week",
+    "is_weekend",
+    "lights",
+    "T1",
+    "RH_1",
+    "T2",
+    "RH_2",
+    "T3",
+    "RH_3",
+    "T4",
+    "RH_4",
+    "T5",
+    "RH_5",
+    "T6",
+    "RH_6",
+    "T7",
+    "RH_7",
+    "T8",
+    "RH_8",
+    "T9",
+    "RH_9",
+    "T_out",
+    "Press_mm_hg",
+    "RH_out",
+    "Windspeed",
+    "Visibility",
+    "Tdewpoint"
+  ],
+  "n_features": 42,
+  "split_sizes": {
+    "train": 13713,
+    "val": 2939,
+    "test": 2939
+  },
+  "training_stats": {
+    "raw_rows": 19735,
+    "clean_rows": 19735,
+    "dropped_noise_columns": [
+      "rv1",
+      "rv2"
+    ],
+    "missing_values_found": 0,
+    "duplicate_rows_found": 0,
+    "duplicate_timestamps_found": 0,
+    "date_start": "2016-01-11 17:00:00",
+    "date_end": "2016-05-27 18:00:00",
+    "target_mean": 97.6949581960983,
+    "target_std": 102.52489053740624,
+    "target_median": 60.0,
+    "target_min": 10.0,
+    "target_max": 1080.0,
+    "target_p10": 40.0,
+    "target_p90": 196.00000000002183,
+    "target_skewness": 3.386367214743062
+  },
+  "val_baselines": {
+    "persistence": {
+      "mae": 25.78087784960871,
+      "rmse": 65.50222133897637,
+      "r2": 0.4725885721059553,
+      "skill_vs_persistence": 0.0
+    },
+    "seasonal_persistence_24h": {
+      "mae": 52.48043552228649,
+      "rmse": 113.65049124961733,
+      "r2": -0.5877426608345022,
+      "skill_vs_persistence": -1.0356341559984164
+    },
+    "mean_by_time_of_day": {
+      "mae": 48.12575512019245,
+      "rmse": 86.16099995598444,
+      "r2": 0.08744522784273967,
+      "skill_vs_persistence": -0.8667229021808844
+    }
+  },
+  "val_best_metrics": {
+    "mae": 26.58045646089751,
+    "rmse": 58.95758749965998,
+    "r2": 0.5727157469738545,
+    "skill_vs_persistence": -0.031014405946651502
+  },
+  "test_baselines": {
+    "persistence": {
+      "mae": 26.723375297720313,
+      "rmse": 66.78593165400555,
+      "r2": 0.46107009021839784,
+      "skill_vs_persistence": 0.0
+    },
+    "seasonal_persistence_24h": {
+      "mae": 52.61653623681524,
+      "rmse": 109.59078201761493,
+      "r2": -0.4511435021351009,
+      "skill_vs_persistence": -0.9689330277565571
+    },
+    "mean_by_time_of_day": {
+      "mae": 48.03706058272595,
+      "rmse": 86.54352870391885,
+      "r2": 0.09503557373682125,
+      "skill_vs_persistence": -0.7975671129695896
+    }
+  },
+  "test_family_metrics": {
+    "Ridge": {
+      "mae": 27.121985170478787,
+      "rmse": 60.26535790756318,
+      "r2": 0.5611685046063666,
+      "skill_vs_persistence": -0.01491614993681134
+    },
+    "RandomForest": {
+      "mae": 40.24636641914068,
+      "rmse": 71.6598412253756,
+      "r2": 0.3795397082762577,
+      "skill_vs_persistence": -0.5060360441285263
+    },
+    "LightGBM": {
+      "mae": 41.71157778366562,
+      "rmse": 67.2312606037723,
+      "r2": 0.45385895311104285,
+      "skill_vs_persistence": -0.5608648727551979
+    }
+  },
+  "test_horizons": {
+    "10min": {
+      "mae": 27.121985170478787,
+      "rmse": 60.26535790756318,
+      "r2": 0.5611685046063666,
+      "skill_vs_persistence": -0.01491614993681134
+    },
+    "1hour_recursive": {
+      "mae": 37.1414190460458,
+      "rmse": 76.22728819089221,
+      "r2": 0.29197727822120956,
+      "skill_vs_persistence": 0.06469038296199148,
+      "persistence_mae": 39.71029311520109,
+      "persistence_rmse": 94.79986453011642,
+      "n_origins": 489
+    },
+    "24hour_recursive": {
+      "mae": 53.27874193667843,
+      "rmse": 89.52081634244504,
+      "r2": 0.00037780578449575497,
+      "skill_vs_persistence": 0.15208168579577752,
+      "persistence_mae": 62.83475783475784,
+      "persistence_rmse": 114.09274022180394,
+      "n_origins": 117,
+      "confidence_note": "Lower confidence: 144-step recursive forecast accumulates error."
+    }
+  },
+  "interval_80_test_coverage": 0.8611772711806737
+}

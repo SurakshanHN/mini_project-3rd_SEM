@@ -1,0 +1,144 @@
+{
+  "variant": "lite",
+  "selected_model": "RandomForest(depth=10, leaf=5)",
+  "feature_columns": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_6",
+    "lag_12",
+    "lag_36",
+    "lag_144",
+    "roll_mean_1h",
+    "roll_std_1h",
+    "roll_mean_6h",
+    "roll_std_6h",
+    "hour",
+    "minute_of_day",
+    "sin_time",
+    "cos_time",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "n_features": 17,
+  "split_sizes": {
+    "train": 13713,
+    "val": 2939,
+    "test": 2939
+  },
+  "training_stats": {
+    "raw_rows": 19735,
+    "clean_rows": 19735,
+    "dropped_noise_columns": [
+      "rv1",
+      "rv2"
+    ],
+    "missing_values_found": 0,
+    "duplicate_rows_found": 0,
+    "duplicate_timestamps_found": 0,
+    "date_start": "2016-01-11 17:00:00",
+    "date_end": "2016-05-27 18:00:00",
+    "target_mean": 97.6949581960983,
+    "target_std": 102.52489053740624,
+    "target_median": 60.0,
+    "target_min": 10.0,
+    "target_max": 1080.0,
+    "target_p10": 40.0,
+    "target_p90": 196.00000000002183,
+    "target_skewness": 3.386367214743062
+  },
+  "val_baselines": {
+    "persistence": {
+      "mae": 25.78087784960871,
+      "rmse": 65.50222133897637,
+      "r2": 0.4725885721059553,
+      "skill_vs_persistence": 0.0
+    },
+    "seasonal_persistence_24h": {
+      "mae": 52.48043552228649,
+      "rmse": 113.65049124961733,
+      "r2": -0.5877426608345022,
+      "skill_vs_persistence": -1.0356341559984164
+    },
+    "mean_by_time_of_day": {
+      "mae": 48.12575512019245,
+      "rmse": 86.16099995598444,
+      "r2": 0.08744522784273967,
+      "skill_vs_persistence": -0.8667229021808844
+    }
+  },
+  "val_best_metrics": {
+    "mae": 25.17767986171596,
+    "rmse": 56.30187118167892,
+    "r2": 0.6103424128620571,
+    "skill_vs_persistence": 0.0233971081749611
+  },
+  "test_baselines": {
+    "persistence": {
+      "mae": 26.723375297720313,
+      "rmse": 66.78593165400555,
+      "r2": 0.46107009021839784,
+      "skill_vs_persistence": 0.0
+    },
+    "seasonal_persistence_24h": {
+      "mae": 52.61653623681524,
+      "rmse": 109.59078201761493,
+      "r2": -0.4511435021351009,
+      "skill_vs_persistence": -0.9689330277565571
+    },
+    "mean_by_time_of_day": {
+      "mae": 48.03706058272595,
+      "rmse": 86.54352870391885,
+      "r2": 0.09503557373682125,
+      "skill_vs_persistence": -0.7975671129695896
+    }
+  },
+  "test_family_metrics": {
+    "Ridge": {
+      "mae": 27.157896056267848,
+      "rmse": 60.204889883823085,
+      "r2": 0.5620486772942244,
+      "skill_vs_persistence": -0.016259950463091588
+    },
+    "RandomForest": {
+      "mae": 25.570823692298656,
+      "rmse": 58.88592456605178,
+      "r2": 0.5810277046084655,
+      "skill_vs_persistence": 0.04312896827520052
+    },
+    "LightGBM": {
+      "mae": 25.615452562440844,
+      "rmse": 58.39235307728797,
+      "r2": 0.5880217742679076,
+      "skill_vs_persistence": 0.04145893708920756
+    }
+  },
+  "test_horizons": {
+    "10min": {
+      "mae": 25.570823692298664,
+      "rmse": 58.88592456605177,
+      "r2": 0.5810277046084658,
+      "skill_vs_persistence": 0.0431289682752003
+    },
+    "1hour_recursive": {
+      "mae": 39.48344760552448,
+      "rmse": 80.32456797096116,
+      "r2": 0.21381807972340394,
+      "skill_vs_persistence": 0.005712511590345581,
+      "persistence_mae": 39.71029311520109,
+      "persistence_rmse": 94.79986453011642,
+      "n_origins": 489
+    },
+    "24hour_recursive": {
+      "mae": 68.60972131211398,
+      "rmse": 94.94109399347953,
+      "r2": -0.12433643806071637,
+      "skill_vs_persistence": -0.09190714942425782,
+      "persistence_mae": 62.83475783475784,
+      "persistence_rmse": 114.09274022180394,
+      "n_origins": 117,
+      "confidence_note": "Lower confidence: 144-step recursive forecast accumulates error."
+    }
+  },
+  "interval_80_test_coverage": 0.8220483157536577
+}

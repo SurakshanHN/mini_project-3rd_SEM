@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Household Appliance Energy Forecasting — SDG 7.3.1</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span class="sdg-badge">UN SDG 7 · Target 7.3 · Indicator 7.3.1</span>
+        <h1>Household Appliance Energy Forecaster</h1>
+        <p class="subtitle">10-minute load forecasting, uncertainty bounds &amp; quantified energy-saving actions</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="disclaimer-banner" role="note">
+      <strong>Indicative Model Disclaimer:</strong> The pre-trained models were trained on whole-house "appliances" load from one home in Belgium (Jan–May 2016, UCI id=374), not per-appliance sub-meters. Predictions for individual uploaded appliances use the <em>Lite</em> (timestamp + energy) model and are indicative; when 7+ days of data are uploaded, a personalized backtest on your own appliance is also shown.
+    </section>
+
+    <section class="card setup-card">
+      <div class="card-header">
+        <h2>1. Upload Appliance Data or Try a Sample</h2>
+        <div class="sample-buttons">
+          <button type="button" id="btn-sample-uci" class="btn btn-secondary">Use Sample: UCI House (Full Model)</button>
+          <button type="button" id="btn-sample-synth" class="btn btn-secondary">Use Sample: Synthetic AC/Fridge (Lite Model)</button>
+        </div>
+      </div>
+
+      <div id="drop-zone" class="drop-zone" tabindex="0">
+        <input type="file" id="file-input" accept=".csv,text/csv" hidden />
+        <p class="drop-title">Drag &amp; drop a CSV file here, or <span class="link-like">browse</span></p>
+        <p id="file-status" class="drop-sub">Supports any timestamp + energy CSV (minimum 24 hours of data)</p>
+      </div>
+
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <form id="forecast-form" class="config-grid hidden">
+        <div class="field">
+          <label for="timestamp-col">Timestamp Column</label>
+          <select id="timestamp-col" name="timestamp_col"></select>
+        </div>
+        <div class="field">
+          <label for="energy-col">Energy / Power Column</label>
+          <select id="energy-col" name="energy_col"></select>
+        </div>
+        <div class="field">
+          <label for="unit-select">Units</label>
+          <select id="unit-select" name="unit">
+            <option value="wh_per_interval">Wh per interval</option>
+            <option value="w">Watts (W, average power)</option>
+            <option value="kw">Kilowatts (kW, average power)</option>
+            <option value="kwh">kWh per interval</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="appliance-select">Appliance Type</label>
+          <select id="appliance-select" name="appliance_type">
+            <option value="ac">Air Conditioner (AC)</option>
+            <option value="fridge">Refrigerator / Fridge</option>
+            <option value="washing_machine">Washing Machine</option>
+            <option value="water_heater">Water Heater / Geyser</option>
+            <option value="lighting">Lighting</option>
+            <option value="other" selected>Other / Whole-House</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="base-rate">Base Tariff (Rs / kWh)</label>
+          <input type="number" id="base-rate" name="base_rate" value="8" min="0" step="0.5" />
+        </div>
+        <div class="field">
+          <label for="peak-start">Peak Window Start (0–23, optional)</label>
+          <input type="number" id="peak-start" name="peak_start" placeholder="e.g. 18" min="0" max="23" />
+        </div>
+        <div class="field">
+          <label for="peak-end">Peak Window End (0–23, optional)</label>
+          <input type="number" id="peak-end" name="peak_end" placeholder="e.g. 22" min="0" max="23" />
+        </div>
+        <div class="field">
+          <label for="peak-rate">Peak Tariff (Rs / kWh, optional)</label>
+          <input type="number" id="peak-rate" name="peak_rate" placeholder="e.g. 12" min="0" step="0.5" />
+        </div>
+        <div class="field field-action">
+          <button type="submit" id="btn-run" class="btn btn-primary">Run 24-Hour Forecast</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" class="hidden">
+      <div id="model-banner" class="model-banner"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Expected Next Hour</span>
+          <strong id="kpi-1h" class="kpi-value">—</strong>
+          <span id="kpi-1h-sub" class="kpi-sub">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Expected Next 24h</span>
+          <strong id="kpi-24h" class="kpi-value">—</strong>
+          <span class="kpi-sub">Recursive 144-step forecast</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Estimated 24h Cost</span>
+          <strong id="kpi-cost" class="kpi-value">—</strong>
+          <span class="kpi-sub">Based on your tariff</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Predicted Peak Time</span>
+          <strong id="kpi-peak" class="kpi-value">—</strong>
+          <span id="kpi-peak-sub" class="kpi-sub">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Standby / Baseline</span>
+          <strong id="kpi-standby" class="kpi-value">—</strong>
+          <span id="kpi-standby-sub" class="kpi-sub">10th percentile load</span>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>2. Recent History (48h) &amp; 24-Hour Forecast</h2>
+          <span class="confidence-pill">24h recursive horizon = lower confidence (wider shaded 80% range)</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="forecast-chart"></canvas>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <h2>3. How Much Should You Trust This?</h2>
+          <div id="trust-box" class="trust-box"></div>
+          <div id="backtest-box" class="backtest-box hidden"></div>
+        </section>
+
+        <section class="card">
+          <h2>4. Ways to Reduce Usage</h2>
+          <p class="muted-note">Data-driven &amp; appliance-specific estimates based on your uploaded load profile.</p>
+          <div id="recs-list" class="recs-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

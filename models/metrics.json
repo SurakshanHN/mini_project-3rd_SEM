@@ -1,0 +1,155 @@
+{
+  "dataset": {
+    "name": "UCI Appliances Energy Prediction (id=374)",
+    "rows_raw": 19735,
+    "rows_after_lags": 19591,
+    "target_skewness": 3.386367214743062,
+    "split": {
+      "train": 13713,
+      "val": 2939,
+      "test": 2939
+    }
+  },
+  "full_model": {
+    "selected_model": "Ridge(alpha=100.0)",
+    "test_baselines": {
+      "persistence": {
+        "mae": 26.723375297720313,
+        "rmse": 66.78593165400555,
+        "r2": 0.46107009021839784,
+        "skill_vs_persistence": 0.0
+      },
+      "seasonal_persistence_24h": {
+        "mae": 52.61653623681524,
+        "rmse": 109.59078201761493,
+        "r2": -0.4511435021351009,
+        "skill_vs_persistence": -0.9689330277565571
+      },
+      "mean_by_time_of_day": {
+        "mae": 48.03706058272595,
+        "rmse": 86.54352870391885,
+        "r2": 0.09503557373682125,
+        "skill_vs_persistence": -0.7975671129695896
+      }
+    },
+    "test_family_metrics": {
+      "Ridge": {
+        "mae": 27.121985170478787,
+        "rmse": 60.26535790756318,
+        "r2": 0.5611685046063666,
+        "skill_vs_persistence": -0.01491614993681134
+      },
+      "RandomForest": {
+        "mae": 40.24636641914068,
+        "rmse": 71.6598412253756,
+        "r2": 0.3795397082762577,
+        "skill_vs_persistence": -0.5060360441285263
+      },
+      "LightGBM": {
+        "mae": 41.71157778366562,
+        "rmse": 67.2312606037723,
+        "r2": 0.45385895311104285,
+        "skill_vs_persistence": -0.5608648727551979
+      }
+    },
+    "test_horizons": {
+      "10min": {
+        "mae": 27.121985170478787,
+        "rmse": 60.26535790756318,
+        "r2": 0.5611685046063666,
+        "skill_vs_persistence": -0.01491614993681134
+      },
+      "1hour_recursive": {
+        "mae": 37.1414190460458,
+        "rmse": 76.22728819089221,
+        "r2": 0.29197727822120956,
+        "skill_vs_persistence": 0.06469038296199148,
+        "persistence_mae": 39.71029311520109,
+        "persistence_rmse": 94.79986453011642,
+        "n_origins": 489
+      },
+      "24hour_recursive": {
+        "mae": 53.27874193667843,
+        "rmse": 89.52081634244504,
+        "r2": 0.00037780578449575497,
+        "skill_vs_persistence": 0.15208168579577752,
+        "persistence_mae": 62.83475783475784,
+        "persistence_rmse": 114.09274022180394,
+        "n_origins": 117,
+        "confidence_note": "Lower confidence: 144-step recursive forecast accumulates error."
+      }
+    },
+    "interval_80_test_coverage": 0.8611772711806737
+  },
+  "lite_model": {
+    "selected_model": "RandomForest(depth=10, leaf=5)",
+    "test_baselines": {
+      "persistence": {
+        "mae": 26.723375297720313,
+        "rmse": 66.78593165400555,
+        "r2": 0.46107009021839784,
+        "skill_vs_persistence": 0.0
+      },
+      "seasonal_persistence_24h": {
+        "mae": 52.61653623681524,
+        "rmse": 109.59078201761493,
+        "r2": -0.4511435021351009,
+        "skill_vs_persistence": -0.9689330277565571
+      },
+      "mean_by_time_of_day": {
+        "mae": 48.03706058272595,
+        "rmse": 86.54352870391885,
+        "r2": 0.09503557373682125,
+        "skill_vs_persistence": -0.7975671129695896
+      }
+    },
+    "test_family_metrics": {
+      "Ridge": {
+        "mae": 27.157896056267848,
+        "rmse": 60.204889883823085,
+        "r2": 0.5620486772942244,
+        "skill_vs_persistence": -0.016259950463091588
+      },
+      "RandomForest": {
+        "mae": 25.570823692298656,
+        "rmse": 58.88592456605178,
+        "r2": 0.5810277046084655,
+        "skill_vs_persistence": 0.04312896827520052
+      },
+      "LightGBM": {
+        "mae": 25.615452562440844,
+        "rmse": 58.39235307728797,
+        "r2": 0.5880217742679076,
+        "skill_vs_persistence": 0.04145893708920756
+      }
+    },
+    "test_horizons": {
+      "10min": {
+        "mae": 25.570823692298664,
+        "rmse": 58.88592456605177,
+        "r2": 0.5810277046084658,
+        "skill_vs_persistence": 0.0431289682752003
+      },
+      "1hour_recursive": {
+        "mae": 39.48344760552448,
+        "rmse": 80.32456797096116,
+        "r2": 0.21381807972340394,
+        "skill_vs_persistence": 0.005712511590345581,
+        "persistence_mae": 39.71029311520109,
+        "persistence_rmse": 94.79986453011642,
+        "n_origins": 489
+      },
+      "24hour_recursive": {
+        "mae": 68.60972131211398,
+        "rmse": 94.94109399347953,
+        "r2": -0.12433643806071637,
+        "skill_vs_persistence": -0.09190714942425782,
+        "persistence_mae": 62.83475783475784,
+        "persistence_rmse": 114.09274022180394,
+        "n_origins": 117,
+        "confidence_note": "Lower confidence: 144-step recursive forecast accumulates error."
+      }
+    },
+    "interval_80_test_coverage": 0.8220483157536577
+  }
+}
