@@ -10,7 +10,7 @@ Academic project aligned with **UN Sustainable Development Goal 7, Target 7.3, I
 │   ├── forecasting.py           # Resampling, unit conversion, backtest & recommendations
 │   ├── sample_data/
 │   │   ├── uci_sample.csv       # 10-day UCI slice (triggers Full model)
-│   │   └── synthetic_ac_fridge.csv # 10-day synthetic AC/fridge load (triggers Lite model)
+│   │   └── forcasting_ac_fridge.csv # 10-day synthetic AC/fridge load (triggers Lite model)
 │   └── static/                  # Single-page UI (HTML/CSS/JS + Chart.js CDN)
 ├── data/
 │   └── energydata_complete.csv  # UCI Appliances Energy Prediction (id=374, 19,735 rows)

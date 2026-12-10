@@ -65,7 +65,7 @@ async function loadSample(sampleName) {
     const res = await fetch(`/api/sample/${sampleName}`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "Failed to load sample.");
-    const label = sampleName === "uci" ? "Sample: uci_sample.csv" : "Sample: synthetic_ac_fridge.csv";
+    const label = sampleName === "uci" ? "Sample: uci_sample.csv" : "Sample: forcasting_ac_fridge.csv";
     populateColumns(data, label);
     await runForecast();
   } catch (err) {

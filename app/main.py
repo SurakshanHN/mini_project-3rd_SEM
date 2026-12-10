@@ -15,7 +15,7 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 SAMPLE_FILES = {
     "uci": SAMPLE_DIR / "uci_sample.csv",
-    "synthetic": SAMPLE_DIR / "synthetic_ac_fridge.csv",
+    "synthetic": SAMPLE_DIR / "forcasting_ac_fridge.csv",
 }
 
 app = FastAPI(
